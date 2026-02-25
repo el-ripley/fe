@@ -1,0 +1,105 @@
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+variables:
+  GITLAB_REGISTRY: "registry.gitlab.com"
+  FE_DOCKER_IMAGE: "el-ripley/fe-ai-agent"
+  FE_PIPELINE_NUMBER: "0.0.3"
+
+  SSH_HOST: "143.198.215.19"
+  SSH_PORT: "22"
+  SSH_USER: "catsby"
+
+image: docker:27.0.3
+
+services:
+  - name: docker:27.0.3-dind
+    alias: docker
+
+# Lint check
+lint:
+  stage: lint
+  image: node:20-alpine
+  before_script:
+    - npm ci
+  script:
+    - npm run lint
+  only:
+    - merge_requests
+    - main
+    - develop
+
+# Test build (no deploy)
+test_build:
+  stage: test
+  image: node:20-alpine
+  before_script:
+    - npm ci
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - .next/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - main
+    - develop
+
+# build:
+#   stage: build
+#   image: alpine:latest
+#   before_script:
+#     - apk update
+#     - apk add --no-cache docker
+#   script:
+#     - echo $GITLAB_ACCESS_TOKEN | docker login $GITLAB_REGISTRY --username gitlab-ci-token --password-stdin
+#     - docker build --file Dockerfile -t $GITLAB_REGISTRY/$FE_DOCKER_IMAGE:$FE_PIPELINE_NUMBER .
+#     - docker tag $GITLAB_REGISTRY/$FE_DOCKER_IMAGE:$FE_PIPELINE_NUMBER $GITLAB_REGISTRY/$FE_DOCKER_IMAGE:$FE_PIPELINE_NUMBER
+#     - docker push $GITLAB_REGISTRY/$FE_DOCKER_IMAGE:$FE_PIPELINE_NUMBER
+#   after_script:
+#     - rm -rf /usr/local/share/.cache
+#     - rm -rf /tmp/*
+#   tags:
+#     - ybds-fe
+
+# deploy_ed25519:
+#   stage: deploy
+#   image: alpine:latest
+#   before_script:
+#     - apk update
+#     - apk add --no-cache openssh-client
+#   script:
+#     - mkdir -p ~/.ssh
+#     - chmod 700 ~/.ssh
+#     # For ED25519 keys
+#     - echo "$SSH_PRIV_KEY_ED25519" > ~/.ssh/id_ed25519
+#     - chmod 600 ~/.ssh/id_ed25519
+#     # SSH config for ED25519
+#     - echo "Host *" > ~/.ssh/config
+#     - echo "  StrictHostKeyChecking no" >> ~/.ssh/config
+#     - echo "  UserKnownHostsFile /dev/null" >> ~/.ssh/config
+#     - echo "  IdentityFile ~/.ssh/id_ed25519" >> ~/.ssh/config
+#     - echo "  IdentitiesOnly yes" >> ~/.ssh/config
+#     - chmod 600 ~/.ssh/config
+#     # Test connection
+#     - ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "echo 'SSH connection successful'"
+#     - >
+#       ssh -p $SSH_PORT $SSH_USER@$SSH_HOST "
+#       cd /var/deploy &&
+#       echo $GITLAB_ACCESS_TOKEN | docker login $GITLAB_REGISTRY --username gitlab-ci-token --password-stdin &&
+
+#       export GITLAB_REGISTRY=$GITLAB_REGISTRY &&
+#       export FE_DOCKER_IMAGE=$FE_DOCKER_IMAGE &&
+#       export FE_PIPELINE_NUMBER=$FE_PIPELINE_NUMBER &&
+      
+#       docker-compose -f docker-compose.fe.yml pull && 
+#       docker-compose -f docker-compose.fe.yml up -d --force-recreate &&
+#       echo 'Ai-agent container started version ${FE_PIPELINE_NUMBER}' "
+#   environment:
+#     name: product
+#   tags:
+#     - ybds-be

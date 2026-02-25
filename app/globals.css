@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* Class-based dark mode for next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+  --surface-tertiary: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-primary: #e2e8f0;
+  --border-secondary: #cbd5e1;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f1f5f9;
+  --surface: #0f172a;
+  --surface-secondary: #1e293b;
+  --surface-tertiary: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-primary: #1e293b;
+  --border-secondary: #334155;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom Scrollbar Styles - Light and dark mode variants */
+
+/* Firefox - light mode (default) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.6) transparent; /* slate-400, light mode */
+}
+
+/* Firefox - dark mode */
+.dark * {
+  scrollbar-color: rgb(71 85 105 / 0.5) transparent; /* slate-600 with opacity */
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+/* Webkit - light mode thumb */
+*::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.6); /* slate-400 */
+  border-radius: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(148 163 184 / 0.8);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: rgb(100 116 139 / 0.9);
+  background-clip: padding-box;
+}
+
+/* Webkit - dark mode thumb */
+.dark *::-webkit-scrollbar-thumb {
+  background: rgb(71 85 105 / 0.5);
+  background-clip: padding-box;
+}
+
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.8);
+  background-clip: padding-box;
+}
+
+.dark *::-webkit-scrollbar-thumb:active {
+  background: rgb(148 163 184 / 0.9);
+  background-clip: padding-box;
+}
+
+/* Horizontal scrollbar styling */
+*::-webkit-scrollbar:horizontal {
+  height: 8px;
+}
+
+/* Corner styling when both scrollbars are present */
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Docs article: spacing and links */
+.docs-article a {
+  transition: color 0.15s ease;
+}
+.docs-article {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-article {
+    scroll-behavior: auto;
+  }
+}
+
+/* Docs article: higher contrast in dark mode so text is not faded */
+.dark .docs-article {
+  color: rgb(226 232 240); /* slate-200 */
+}
+.dark .docs-article h1,
+.dark .docs-article h2,
+.dark .docs-article h3,
+.dark .docs-article h4 {
+  color: rgb(241 245 249); /* slate-100 */
+}
+.dark .docs-article p,
+.dark .docs-article li,
+.dark .docs-article dd,
+.dark .docs-article blockquote {
+  color: rgb(226 232 240); /* slate-200 */
+}
+.dark .docs-article strong {
+  color: rgb(241 245 249);
+}
+.dark .docs-article a {
+  color: rgb(147 197 253); /* blue-300 */
+}
+.dark .docs-article a:hover {
+  color: rgb(191 219 254); /* blue-200 */
+}
+
+/* Override Tailwind gray text utilities in docs dark mode for readability */
+.dark .docs-article .text-gray-900 {
+  color: rgb(248 250 252) !important; /* slate-50 */
+}
+.dark .docs-article .text-gray-700 {
+  color: rgb(226 232 240) !important; /* slate-200 */
+}
+.dark .docs-article .text-gray-600 {
+  color: rgb(203 213 225) !important; /* slate-300 */
+}
+.dark .docs-article .text-gray-500 {
+  color: rgb(148 163 184) !important; /* slate-400 */
+}
+
+/* Docs tables: dark backgrounds and borders so cell text is readable */
+.dark .docs-article table {
+  border-color: rgb(51 65 85);
+}
+.dark .docs-article thead tr {
+  background: rgb(30 41 59);
+}
+.dark .docs-article th {
+  border-color: rgb(51 65 85);
+  color: rgb(248 250 252);
+}
+.dark .docs-article tbody td {
+  border-color: rgb(51 65 85);
+  color: rgb(226 232 240);
+}
+
+/* Docs boxes/cards: dark surface so text contrasts (stats, pricing, feature cards, flow blocks) */
+.dark .docs-article .bg-gray-50 {
+  background-color: rgb(30 41 59) !important;
+}
+.dark .docs-article .bg-gray-50\/50 {
+  background-color: rgb(30 41 59 / 0.6) !important;
+}
+.dark .docs-article .bg-white {
+  background-color: rgb(30 41 59) !important;
+}
+.dark .docs-article .border-gray-200 {
+  border-color: rgb(51 65 85) !important;
+}
+.dark .docs-article .border-gray-100 {
+  border-color: rgb(51 65 85) !important;
+}
+
+/* Nav pills and gray UI chunks in docs (e.g. "Inbox — Chat — Ripley") */
+.dark .docs-article .bg-gray-100 {
+  background-color: rgb(30 41 59) !important;
+}
+.dark .docs-article .text-gray-800 {
+  color: rgb(226 232 240) !important;
+}
+
+/* Reply highlight: brief flash when scrolling to a referenced message */
+@keyframes reply-highlight {
+  0%   { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.7); }
+  30%  { box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.5); }
+  100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+}
+.animate-reply-highlight {
+  animation: reply-highlight 1.2s ease-out;
+  border-radius: 0.5rem;
+}

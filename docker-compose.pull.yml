@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  fe-elripley:
+    image: ${GITLAB_REGISTRY}/${FE_DOCKER_IMAGE}:${FE_PIPELINE_NUMBER}
+    expose:
+      - "${APP_PORT:-3000}"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+networks:
+  ai_agent_network:
+    external: true

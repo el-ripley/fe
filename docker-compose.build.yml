@@ -1,0 +1,23 @@
+services:
+  fe-elripley:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+        - NEXT_PUBLIC_FACEBOOK_APP_ID=${NEXT_PUBLIC_FACEBOOK_APP_ID}
+        - NEXT_PUBLIC_FACEBOOK_VERSION=${NEXT_PUBLIC_FACEBOOK_VERSION}
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+networks:
+  ai_agent_network:
+    external: true
