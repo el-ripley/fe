@@ -65,6 +65,7 @@ export default function Header() {
           <nav className="hidden md:flex space-x-6" aria-label="Main navigation">
             <a href="/docs" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Docs</a>
             <a href="/white-paper" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">White Paper</a>
+            <a href="/about" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
             <a href="#contact" className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
           </nav>
 
@@ -173,6 +174,13 @@ export default function Header() {
                 onClick={() => setShowMobileMenu(false)}
               >
                 White Paper
+              </a>
+              <a
+                href="/about"
+                className="block text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors py-2"
+                onClick={() => setShowMobileMenu(false)}
+              >
+                About
               </a>
               <a 
                 href="#contact" 
